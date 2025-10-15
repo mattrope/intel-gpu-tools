@@ -713,6 +713,51 @@ const struct intel_cmds_info *intel_get_cmds_info(uint16_t devid)
 }
 
 /**
+ * intel_gen_from_devid:
+ * @devid: pci device id
+ *
+ * Determines the major graphics version number associated with a given device
+ * id.  This function should *only* be used in cases where the caller does
+ * not have access to a specific device (in the form of a DRM file descriptor);
+ * use intel_gen() instead if a file descriptor is available.
+ *
+ * Note that such fixed associations of devid -> version only exist for Xe1 and
+ * older platforms and this function cannot provide accurate information for
+ * newer platforms where the hardware self-reports a version via GMD_ID.
+ *
+ * Returns:
+ * The major graphics version on successful lookup, -1u on failure.
+ */
+unsigned intel_gen_from_devid(uint16_t devid)
+{
+	return intel_get_device_info(devid)->graphics_ver ?: -1u;
+}
+
+/**
+ * intel_graphics_ver_from_devid:
+ * @devid: pci device id
+ *
+ * Determines the graphics version number associated with a given device
+ * id.  This function should *only* be used in cases where the caller does
+ * not have access to a specific device (in the form of a DRM file descriptor);
+ * use intel_graphics_ver() instead if a file descriptor is available.
+ *
+ * Note that such fixed associations of devid -> version only exist for Xe1 and
+ * older platforms and this function cannot provide accurate information for
+ * newer platforms where the hardware self-reports a version via GMD_ID.
+ *
+ * Returns:
+ * The graphics version+release (encoded via IP_VER) on successful lookup, -1u
+ * on failure.
+ */
+unsigned intel_graphics_ver_from_devid(uint16_t devid)
+{
+	const struct intel_device_info *info = intel_get_device_info(devid);
+
+	return IP_VER(info->graphics_ver, info->graphics_rel);
+}
+
+/**
  * intel_gen:
  * @devid: pci device id
  *
