@@ -644,7 +644,7 @@ static const char *_to_str(const char * const strings[],
 
 static int decode_ssc_freq(struct context *context, bool alternate)
 {
-	switch (intel_gen(context->devid)) {
+	switch (intel_gen_from_devid(context->devid)) {
 	case 2:
 		return alternate ? 66 : 48;
 	case 3:

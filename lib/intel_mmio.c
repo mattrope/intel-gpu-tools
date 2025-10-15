@@ -152,7 +152,7 @@ intel_mmio_use_pci_bar(struct intel_mmio_data *mmio_data, struct pci_device *pci
 	else
 		mmio_bar = 0;
 
-	gen = intel_gen(devid);
+	gen = intel_gen_from_devid(devid);
 	if (gen >= 12)
 		mmio_size = pci_dev->regions[mmio_bar].size;
 	else if (gen >= 5)
@@ -228,7 +228,7 @@ intel_register_access_init(struct intel_mmio_data *mmio_data, struct pci_device 
 	igt_assert(mmio_data->igt_mmio != NULL);
 
 	mmio_data->safe = (safe != 0 &&
-			intel_gen(pci_dev->device_id) >= 4) ? true : false;
+			intel_gen_from_devid(pci_dev->device_id) >= 4) ? true : false;
 	mmio_data->pci_device_id = pci_dev->device_id;
 	if (mmio_data->safe)
 		mmio_data->map = intel_get_register_map(mmio_data->pci_device_id);
@@ -304,7 +304,7 @@ intel_register_read(struct intel_mmio_data *mmio_data, uint32_t reg)
 	struct intel_register_range *range;
 	uint32_t ret;
 
-	if (intel_gen(mmio_data->pci_device_id) >= 6)
+	if (intel_gen_from_devid(mmio_data->pci_device_id) >= 6)
 		igt_assert(mmio_data->key != -1);
 
 	if (!mmio_data->safe)
@@ -343,7 +343,7 @@ intel_register_write(struct intel_mmio_data *mmio_data, uint32_t reg, uint32_t v
 {
 	struct intel_register_range *range;
 
-	if (intel_gen(mmio_data->pci_device_id) >= 6)
+	if (intel_gen_from_devid(mmio_data->pci_device_id) >= 6)
 		igt_assert(mmio_data->key != -1);
 
 	if (!mmio_data->safe)

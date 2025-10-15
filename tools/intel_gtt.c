@@ -57,7 +57,7 @@ static gen8_gtt_pte_t gen8_gtt_pte(const unsigned i)
 
 static uint64_t ingtt(const unsigned offset)
 {
-	if (intel_gen(devid) < 8)
+	if (intel_gen_from_devid(devid) < 8)
 		return gen6_gtt_pte(offset/KB(4));
 
 	return gen8_gtt_pte(offset/KB(4));
@@ -68,10 +68,10 @@ static uint64_t get_phys(uint32_t pt_offset)
 	uint64_t pae = 0;
 	uint64_t phys = ingtt(pt_offset);
 
-	if (intel_gen(devid) < 4 && !IS_G33(devid))
+	if (intel_gen_from_devid(devid) < 4 && !IS_G33(devid))
 		return phys & ~0xfff;
 
-	switch (intel_gen(devid)) {
+	switch (intel_gen_from_devid(devid)) {
 		case 3:
 		case 4:
 		case 5:
@@ -105,7 +105,7 @@ static uint64_t get_phys(uint32_t pt_offset)
 
 static int get_pte_size(void)
 {
-	return intel_gen(devid) < 8 ? 4 : 8;
+	return intel_gen_from_devid(devid) < 8 ? 4 : 8;
 }
 
 static void pte_dump(int size, uint32_t offset) {
@@ -125,7 +125,7 @@ static void pte_dump(int size, uint32_t offset) {
 	printf("----------------------------------------------------------\n");
 
 	for (i = 0; i < entries; i += 4) {
-		if (intel_gen(devid) < 8) {
+		if (intel_gen_from_devid(devid) < 8) {
 			printf("  0x%08x | 0x%08x 0x%08x 0x%08x 0x%08x\n",
 			       KB(4 * i),
 			       gen6_gtt_pte(i + 0),

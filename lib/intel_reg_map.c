@@ -131,7 +131,7 @@ struct intel_register_map
 intel_get_register_map(uint32_t devid)
 {
 	struct intel_register_map map;
-	const int gen = intel_gen(devid);
+	const int gen = intel_gen_from_devid(devid);
 
 	if (gen >= 6) {
 		map.map = gen6_gt_register_map;

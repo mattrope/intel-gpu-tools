@@ -228,12 +228,12 @@ void intel_check_pch(void);
 #define IS_GEN12(devid)		IS_GEN(devid, 12)
 
 #define IS_MOBILE(devid)	(intel_get_device_info(devid)->is_mobile)
-#define IS_965(devid)		(intel_gen(devid) >= 4)
+#define IS_965(devid)		(intel_gen_from_devid(devid) >= 4)
 
-#define HAS_BSD_RING(devid)	(intel_gen(devid) >= 5)
-#define HAS_BLT_RING(devid)	(intel_gen(devid) >= 6)
+#define HAS_BSD_RING(devid)	(intel_gen_from_devid(devid) >= 5)
+#define HAS_BLT_RING(devid)	(intel_gen_from_devid(devid) >= 6)
 
-#define HAS_PCH_SPLIT(devid)	(intel_gen(devid) >= 5 && \
+#define HAS_PCH_SPLIT(devid)	(intel_gen_from_devid(devid) >= 5 && \
 				 !(IS_VALLEYVIEW(devid) || \
 				   IS_CHERRYVIEW(devid) || \
 				   IS_BROXTON(devid)))

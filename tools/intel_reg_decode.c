@@ -2627,12 +2627,12 @@ static const struct reg_debug gen6_rp_debug_regs[] = {
 
 static bool is_hsw_plus(uint32_t devid, uint32_t pch)
 {
-	return IS_HASWELL(devid) || intel_gen(devid) >= 8;
+	return IS_HASWELL(devid) || intel_gen_from_devid(devid) >= 8;
 }
 
 static bool is_gen6_plus(uint32_t devid, uint32_t pch)
 {
-	return intel_gen(devid) >= 6;
+	return intel_gen_from_devid(devid) >= 6;
 }
 
 static bool is_gen56ivb(uint32_t devid, uint32_t pch)

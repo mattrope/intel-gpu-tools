@@ -384,9 +384,9 @@ static int register_srm(struct config *config, struct reg *reg,
 	return val;
 }
 
-static uint32_t mcbar_offset(uint32_t devid)
+static uint32_t mcbar_offset(int fd)
 {
-	return intel_gen(devid) >= 6 ? 0x140000 : 0x10000;
+	return intel_gen(fd) >= 6 ? 0x140000 : 0x10000;
 }
 
 static uint8_t vga_read(uint16_t reg, bool mmio)
@@ -790,7 +790,7 @@ static int parse_reg(struct config *config, struct reg *reg, const char *s)
 	case PORT_MCHBAR_32:
 	case PORT_MCHBAR_16:
 	case PORT_MCHBAR_8:
-		reg->mmio_offset = mcbar_offset(config->devid);
+		reg->mmio_offset = mcbar_offset(config->fd);
 		break;
 	default:
 		break;
@@ -1114,7 +1114,7 @@ static int get_reg_spec_file(char *buf, size_t buflen, const char *dir,
 	 * Third, try file named after gen, e.g. "gen7" for Haswell (which is
 	 * technically 7.5 but this is how it works).
 	 */
-	snprintf(buf, buflen, "%s/gen%d", dir, intel_gen(devid));
+	snprintf(buf, buflen, "%s/gen%d", dir, intel_gen_from_devid(devid));
 	if (!access(buf, F_OK))
 		return 0;
 

@@ -311,7 +311,7 @@ static void print_bdw_error(unsigned int reg, unsigned int devid)
 static void
 print_error(unsigned int reg, unsigned int devid)
 {
-	switch (intel_gen(devid)) {
+	switch (intel_gen_from_devid(devid)) {
 	case 8: return print_bdw_error(reg, devid);
 	case 7: return print_ivb_error(reg, devid);
 	case 6: return print_snb_error(reg);
@@ -398,7 +398,7 @@ print_fault_reg(unsigned devid, uint32_t reg)
 	const char *engine[] = { "GFX", "MFX0", "MFX1", "VEBX",
 				 "BLT", "Unknown", "Unknown", "Unknown" };
 
-	if (intel_gen(devid) < 7)
+	if (intel_gen_from_devid(devid) < 7)
 		return;
 
 	if (reg & (1 << 0))
@@ -406,13 +406,13 @@ print_fault_reg(unsigned devid, uint32_t reg)
 	else
 		return;
 
-	if (intel_gen(devid) < 8)
+	if (intel_gen_from_devid(devid) < 8)
 		printf("    %s Fault (%s)\n", gen7_types[reg >> 1 & 0x3],
 		       reg & (1 << 11) ? "GGTT" : "PPGTT");
 	else
 		printf("    Invalid %s Fault\n", gen8_types[reg >> 1 & 0x3]);
 
-	if (intel_gen(devid) < 8)
+	if (intel_gen_from_devid(devid) < 8)
 		printf("    Address 0x%08x\n", reg & ~((1 << 12)-1));
 	else
 		printf("    Engine %s\n", engine[reg >> 12 & 0x7]);
@@ -425,7 +425,7 @@ print_fault_data(unsigned devid, uint32_t data1, uint32_t data0)
 {
 	uint64_t address;
 
-	if (intel_gen(devid) < 8)
+	if (intel_gen_from_devid(devid) < 8)
 		return;
 
 	address = ((uint64_t)(data0) << 12) | ((uint64_t)data1 & 0xf) << 44;
@@ -691,7 +691,7 @@ read_data_file(FILE *file)
 			if (matched == 1) {
 				devid = reg;
 				printf("Detected GEN%i chipset\n",
-						intel_gen(devid));
+						intel_gen_from_devid(devid));
 
 				decode_ctx = intel_decode_context_alloc(devid);
 			}

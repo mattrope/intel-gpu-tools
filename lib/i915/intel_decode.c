@@ -3825,7 +3825,7 @@ intel_decode_context_alloc(uint32_t devid)
 	struct intel_decode *ctx;
 	int gen = 0;
 
-	gen = intel_gen(devid);
+	gen = intel_gen_from_devid(devid);
 
 	ctx = calloc(1, sizeof(struct intel_decode));
 	if (!ctx)
@@ -3944,7 +3944,7 @@ intel_decode(struct intel_decode *ctx)
 			index += decode_2d(ctx);
 			break;
 		case 0x3:
-			if (intel_gen(devid) >= 4) {
+			if (intel_gen_from_devid(devid) >= 4) {
 				index +=
 				    decode_3d_965(ctx);
 			} else if (IS_GEN3(devid)) {
