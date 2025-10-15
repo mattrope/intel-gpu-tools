@@ -90,7 +90,7 @@ static uint64_t get_phys(uint32_t pt_offset)
 		case 11:
 		case 12:
 		case 20:
-			if (intel_graphics_ver(devid) >= IP_VER(12, 70))
+			if (intel_graphics_ver_from_devid(devid) >= IP_VER(12, 70))
 				phys = phys & 0x3ffffffff000;
 			else
 				phys = phys & 0x7ffffff000;

@@ -489,7 +489,7 @@ init_gen12_instdone(uint32_t devid)
 bool
 init_instdone_definitions(uint32_t devid)
 {
-	if (intel_graphics_ver(devid) >= IP_VER(12, 50)) {
+	if (intel_graphics_ver_from_devid(devid) >= IP_VER(12, 50)) {
 		init_xehp_instdone();
 	} else if (IS_GEN12(devid)) {
 		init_gen12_instdone(devid);
