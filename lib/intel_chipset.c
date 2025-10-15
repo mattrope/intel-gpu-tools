@@ -189,3 +189,21 @@ intel_check_pch(void)
 		return;
 	}
 }
+
+/**
+ * intel_graphics_ver:
+ * @fd: DRM device
+ *
+ * Determines the graphics version number associated with a DRM device fd.
+ *
+ * Returns:
+ * The graphics version+release (encoded via IP_VER) on successful lookup, -1u
+ * on failure.
+ */
+unsigned intel_graphics_ver(int fd)
+{
+	uint32_t devid = intel_get_drm_devid(fd);
+
+	return intel_graphics_ver_from_devid(devid);
+}
+

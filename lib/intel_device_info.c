@@ -771,13 +771,6 @@ unsigned intel_gen(uint16_t devid)
 	return intel_get_device_info(devid)->graphics_ver ?: -1u;
 }
 
-unsigned intel_graphics_ver(uint16_t devid)
-{
-	const struct intel_device_info *info = intel_get_device_info(devid);
-
-	return IP_VER(info->graphics_ver, info->graphics_rel);
-}
-
 /**
  * intel_display_ver:
  * @devid: pci device id

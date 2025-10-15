@@ -147,7 +147,6 @@ struct data {
 	int num_planes[IGT_MAX_PIPES];
 	uint32_t format;
 	uint64_t modifier;
-	uint32_t devid;
 	struct buf_ops *bops;
 	drmModeModeInfo *last_mode[IGT_MAX_PIPES];
 	struct igt_fb fb[IGT_MAX_PIPES * MAX_PLANES];
@@ -230,7 +229,7 @@ static void fill_gpu(struct gpu_context *context,
 
 	pthread_mutex_lock(&data->gpu_fill_lock);
 
-	fill_fn = igt_get_gpgpu_fillfunc(data->devid);
+	fill_fn = igt_get_gpgpu_fillfunc(data->drm_fd);
 
 	igt_assert(fill_fn);
 	igt_assert(context->buf);
@@ -851,7 +850,6 @@ static void finish_test(struct data *data)
 struct data data = {
 	.format = DRM_FORMAT_XRGB8888,
 	.modifier = DRM_FORMAT_MOD_LINEAR,
-	.devid = 0,
 	.bops = NULL
 };
 
@@ -867,7 +865,6 @@ igt_main {
 		igt_display_require(&data.display, data.display.drm_fd);
 		igt_require(data.display.is_atomic);
 		igt_display_require_output(&data.display);
-		data.devid = intel_get_drm_devid(data.drm_fd);
 		if (is_i915_device(data.drm_fd))
 			igt_require_gem(data.drm_fd);
 	}

@@ -53,7 +53,6 @@ IGT_TEST_DESCRIPTION("Basic test for the media_fill() function, a very simple"
 
 struct data_t {
 	int drm_fd;
-	uint32_t devid;
 	struct buf_ops *bops;
 };
 
@@ -122,10 +121,9 @@ igt_main
 
 	igt_fixture {
 		data.drm_fd = drm_open_driver_render(DRIVER_XE);
-		data.devid = intel_get_drm_devid(data.drm_fd);
 		data.bops = buf_ops_create(data.drm_fd);
 
-		fill_fn = igt_get_media_fillfunc(data.devid);
+		fill_fn = igt_get_media_fillfunc(data.drm_fd);
 
 		igt_require_f(fill_fn, "no media-fill function\n");
 	}

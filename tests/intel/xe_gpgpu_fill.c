@@ -47,7 +47,6 @@ static uint32_t start_y;
 
 typedef struct {
 	int drm_fd;
-	uint32_t devid;
 	struct buf_ops *bops;
 } data_t;
 
@@ -176,10 +175,9 @@ igt_main_args("dW:H:X:Y:", NULL, help_str, opt_handler, NULL)
 
 	igt_fixture {
 		data.drm_fd = drm_open_driver_render(DRIVER_XE);
-		data.devid = intel_get_drm_devid(data.drm_fd);
 		data.bops = buf_ops_create(data.drm_fd);
 
-		fill_fn = igt_get_gpgpu_fillfunc(data.devid);
+		fill_fn = igt_get_gpgpu_fillfunc(data.drm_fd);
 		igt_require_f(fill_fn, "no gpgpu-fill function\n");
 
 		start_x = ALIGN(start_x, 4);

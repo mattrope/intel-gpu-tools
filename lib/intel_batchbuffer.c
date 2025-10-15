@@ -329,11 +329,7 @@ void igt_blitter_copy(int fd,
 		      uint32_t dst_x, uint32_t dst_y,
 		      uint64_t dst_size)
 {
-	uint32_t devid;
-
-	devid = intel_get_drm_devid(fd);
-
-	if (intel_graphics_ver(devid) >= IP_VER(12, 60))
+	if (intel_graphics_ver(fd) >= IP_VER(12, 60))
 		igt_blitter_fast_copy__raw(fd, ahnd, ctx, NULL,
 					   src_handle, src_delta,
 					   src_stride, src_tiling,
@@ -725,11 +721,12 @@ igt_render_clearfunc_t igt_get_render_clearfunc(int devid)
  * The platform-specific media fill function pointer for the device specified
  * with @devid. Will return NULL when no media fill function is implemented.
  */
-igt_fillfunc_t igt_get_media_fillfunc(int devid)
+igt_fillfunc_t igt_get_media_fillfunc(int fd)
 {
+	uint32_t devid = intel_get_drm_devid(fd);
 	igt_fillfunc_t fill = NULL;
 
-	if (intel_graphics_ver(devid) >= IP_VER(12, 50)) {
+	if (intel_graphics_ver(fd) >= IP_VER(12, 50)) {
 		/* current implementation defeatured PIPELINE_MEDIA */
 	} else if (IS_GEN12(devid))
 		fill = gen12_media_fillfunc;
@@ -756,18 +753,19 @@ igt_vme_func_t igt_get_media_vme_func(int devid)
 
 /**
  * igt_get_gpgpu_fillfunc:
- * @devid: pci device id
+ * @fd: DRM device fd
  *
  * Returns:
  *
  * The platform-specific gpgpu fill function pointer for the device specified
- * with @devid. Will return NULL when no gpgpu fill function is implemented.
+ * with @fd. Will return NULL when no gpgpu fill function is implemented.
  */
-igt_fillfunc_t igt_get_gpgpu_fillfunc(int devid)
+igt_fillfunc_t igt_get_gpgpu_fillfunc(int fd)
 {
+	uint32_t devid = intel_get_drm_devid(fd);
 	igt_fillfunc_t fill = NULL;
 
-	if (intel_graphics_ver(devid) >= IP_VER(12, 50))
+	if (intel_graphics_ver(fd) >= IP_VER(12, 50))
 		fill = xehp_gpgpu_fillfunc;
 	else if (IS_GEN12(devid))
 		fill = gen12_gpgpu_fillfunc;

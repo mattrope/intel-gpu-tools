@@ -197,8 +197,8 @@ typedef void (*igt_fillfunc_t)(int i915,
 			       unsigned width, unsigned height,
 			       uint8_t color);
 
-igt_fillfunc_t igt_get_gpgpu_fillfunc(int devid);
-igt_fillfunc_t igt_get_media_fillfunc(int devid);
+igt_fillfunc_t igt_get_gpgpu_fillfunc(int fd);
+igt_fillfunc_t igt_get_media_fillfunc(int fd);
 
 typedef void (*igt_vme_func_t)(int i915,
 			       uint32_t ctx,

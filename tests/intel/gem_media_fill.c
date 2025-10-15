@@ -154,7 +154,7 @@ igt_main
 		data.devid = intel_get_drm_devid(data.drm_fd);
 		data.bops = buf_ops_create(data.drm_fd);
 
-		fill_fn = igt_get_media_fillfunc(data.devid);
+		fill_fn = igt_get_media_fillfunc(data.drm_fd);
 
 		igt_require_f(fill_fn, "no media-fill function\n");
 

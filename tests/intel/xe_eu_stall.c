@@ -657,7 +657,7 @@ igt_main_args("e:g:o:r:u:w:", long_options, help_str, opt_handler, NULL)
 		igt_require_fd(drm_fd);
 		devid = intel_get_drm_devid(drm_fd);
 
-		igt_require_f(igt_get_gpgpu_fillfunc(devid), "no gpgpu-fill function\n");
+		igt_require_f(igt_get_gpgpu_fillfunc(drm_fd), "no gpgpu-fill function\n");
 		igt_require_f(!stat(OBSERVATION_PARANOID, &sb), "no observation_paranoid file\n");
 		xe_dev = xe_device_get(drm_fd);
 		igt_require_f(xe_dev->eu_stall, "EU stall monitoring is not available/supported\n");

@@ -2605,9 +2605,7 @@ get_cs_timestamp_frequency(int fd)
 
 static bool use_set_predicate_result(int i915)
 {
-	uint16_t devid = intel_get_drm_devid(i915);
-
-	return intel_graphics_ver(devid) >= IP_VER(12, 50);
+	return intel_graphics_ver(i915) >= IP_VER(12, 50);
 }
 
 static struct drm_i915_gem_exec_object2

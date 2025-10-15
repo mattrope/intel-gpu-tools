@@ -330,7 +330,7 @@ static bool intel_gen_needs_resume_wa(int fd)
 {
 	const uint32_t id = intel_get_drm_devid(fd);
 
-	return intel_gen(id) == 12 && intel_graphics_ver(id) < IP_VER(12, 55);
+	return intel_gen(id) == 12 && intel_graphics_ver(fd) < IP_VER(12, 55);
 }
 
 static uint64_t eu_ctl_resume(int fd, int debugfd, uint64_t client,
@@ -1177,7 +1177,7 @@ static bool intel_gen_has_lockstep_eus(int fd)
 	 * excepted into SIP. In this level, the hardware has only one attention
 	 * thread bit for units. PVC is the first one without lockstepping.
 	 */
-	return !(intel_graphics_ver(id) == IP_VER(12, 60) || intel_gen(id) >= 20);
+	return !(intel_graphics_ver(fd) == IP_VER(12, 60) || intel_gen(id) >= 20);
 }
 
 static int query_attention_bitmask_size(int fd, int gt)
