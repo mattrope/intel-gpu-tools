@@ -504,7 +504,7 @@ static void test_reverse(int i915)
 
 static uint64_t busy_batch(int fd)
 {
-	unsigned const int gen = intel_gen(intel_get_drm_devid(fd));
+	unsigned const int gen = intel_gen(fd);
 	const int has_64bit_reloc = gen >= 8;
 	struct drm_i915_gem_execbuffer2 execbuf;
 	struct drm_i915_gem_exec_object2 object[2];
@@ -692,7 +692,7 @@ static void xchg_offset(void *array, unsigned i, unsigned j)
 enum sleep { NOSLEEP, SUSPEND, HIBERNATE };
 static void test_noreloc(int fd, enum sleep sleep, unsigned flags)
 {
-	unsigned const int gen = intel_gen(intel_get_drm_devid(fd));
+	unsigned const int gen = intel_gen(fd);
 	const uint32_t size = 4096;
 	const uint32_t bbe = MI_BATCH_BUFFER_END;
 	struct drm_i915_gem_execbuffer2 execbuf;
@@ -1021,7 +1021,7 @@ static void submit(int fd, unsigned int gen,
 static void test_allocator_evict(int fd, const intel_ctx_t *ctx,
 				 unsigned ring, int timeout)
 {
-	const unsigned int gen = intel_gen(intel_get_drm_devid(fd));
+	const unsigned int gen = intel_gen(fd);
 	struct drm_i915_gem_execbuffer2 execbuf;
 	unsigned engines[I915_EXEC_RING_MASK + 1];
 	volatile uint64_t *shared;

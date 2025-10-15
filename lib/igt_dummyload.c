@@ -94,8 +94,7 @@ emit_recursive_batch(igt_spin_t *spin,
 {
 #define SCRATCH 0
 #define BATCH IGT_SPIN_BATCH
-	const unsigned int devid = intel_get_drm_devid(fd);
-	const unsigned int gen = intel_gen(devid);
+	const unsigned int gen = intel_gen(fd);
 	struct drm_i915_gem_relocation_entry relocs[3], *r;
 	struct drm_i915_gem_execbuffer2 *execbuf;
 	struct drm_i915_gem_exec_object2 *obj;

@@ -299,10 +299,10 @@ static igt_spin_t *__spin_poll(int fd, uint64_t ahnd, const intel_ctx_t *ctx,
 	};
 
 	if (!gem_engine_has_cmdparser(fd, &ctx->cfg, opts.engine) &&
-	    intel_gen(intel_get_drm_devid(fd)) != 6)
+	    intel_gen(fd) != 6)
 		opts.flags |= IGT_SPIN_INVALID_CS;
 
-	if (intel_gen(intel_get_drm_devid(fd)) > 7)
+	if (intel_gen(fd) > 7)
 		opts.flags |= IGT_SPIN_FAST;
 
 	if (gem_can_store_dword(fd, opts.engine))
@@ -417,7 +417,7 @@ static void check_wait_elapsed(const char *prefix, int fd, igt_stats_t *st)
 	 * modeset back on) around resets, so may take a lot longer.
 	 */
 	limit = 250e6;
-	if (intel_gen(intel_get_drm_devid(fd)) < 5)
+	if (intel_gen(fd) < 5)
 		limit += 300e6; /* guestimate for 2x worstcase modeset */
 
 	med = igt_stats_get_median(st);

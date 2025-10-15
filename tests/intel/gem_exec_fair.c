@@ -143,7 +143,7 @@ static bool has_mi_math(int i915, const struct intel_execution_engine2 *e)
 {
 	uint32_t devid = intel_get_drm_devid(i915);
 
-	if (intel_gen(devid) >= 8)
+	if (intel_gen(i915) >= 8)
 		return true;
 
 	if (!IS_HASWELL(devid))
@@ -195,7 +195,7 @@ static uint64_t div64_u64_round_up(uint64_t x, uint64_t y)
 static uint64_t ns_to_ctx_ticks(int i915, uint64_t ns)
 {
 	int f = read_timestamp_frequency(i915);
-	if (intel_gen(intel_get_drm_devid(i915)) == 11)
+	if (intel_gen(i915) == 11)
 		f = 12500000; /* gen11!!! are you feeling alright? CTX vs CS */
 	return div64_u64_round_up(ns * f, NSEC64);
 }
@@ -212,7 +212,7 @@ static void delay(int i915,
 		  uint64_t addr,
 		  uint64_t ns)
 {
-	const int use_64b = intel_gen(intel_get_drm_devid(i915)) >= 8;
+	const int use_64b = intel_gen(i915) >= 8;
 	const uint32_t base = gem_engine_mmio_base(i915, e->name);
 	const uint32_t runtime = base + (use_64b ? 0x3a8 : 0x358);
 #define CS_GPR(x) (base + 0x600 + 8 * (x))
@@ -317,7 +317,7 @@ static void tslog(int i915,
 		  uint32_t handle,
 		  uint64_t addr)
 {
-	const int use_64b = intel_gen(intel_get_drm_devid(i915)) >= 8;
+	const int use_64b = intel_gen(i915) >= 8;
 	const uint32_t base = gem_engine_mmio_base(i915, e->name);
 #define CS_GPR(x) (base + 0x600 + 8 * (x))
 #define CS_TIMESTAMP (base + 0x358)
@@ -441,7 +441,7 @@ read_ctx_timestamp(int i915, const intel_ctx_t *ctx,
 		.rsvd1 = ctx->id,
 		.flags = e->flags,
 	};
-	const int use_64b = intel_gen(intel_get_drm_devid(i915)) >= 8;
+	const int use_64b = intel_gen(i915) >= 8;
 	const uint32_t base = gem_engine_mmio_base(i915, e->name);
 	const uint32_t runtime = base + (use_64b ? 0x3a8 : 0x358);
 	uint32_t *map, *cs;
@@ -489,7 +489,7 @@ read_ctx_timestamp(int i915, const intel_ctx_t *ctx,
 static bool has_ctx_timestamp(int i915, const intel_ctx_cfg_t *cfg,
 			      const struct intel_execution_engine2 *e)
 {
-	const int gen = intel_gen(intel_get_drm_devid(i915));
+	const int gen = intel_gen(i915);
 	const intel_ctx_t *tmp_ctx;
 	uint32_t timestamp;
 
@@ -587,7 +587,7 @@ static void fair_child(int i915, const intel_ctx_t *ctx,
 	igt_assert_eq(p_fence, -1);
 
 	aux_flags = 0;
-	if (intel_gen(intel_get_drm_devid(i915)) < 8)
+	if (intel_gen(i915) < 8)
 		aux_flags = I915_EXEC_SECURE;
 	ping.flags |= aux_flags;
 	aux_flags |= e->flags;
@@ -734,7 +734,7 @@ static void fairness(int i915, const intel_ctx_cfg_t *cfg,
 	igt_require(has_ctx_timestamp(i915, cfg, e));
 	igt_require(gem_class_has_mutable_submission(i915, e->class));
 	if (flags & (F_ISOLATE | F_PING))
-		igt_require(intel_gen(intel_get_drm_devid(i915)) >= 8);
+		igt_require(intel_gen(i915) >= 8);
 
 	igt_assert(pipe(lnk.child) == 0);
 	igt_assert(pipe(lnk.parent) == 0);
@@ -1018,7 +1018,7 @@ static void deadline_child(int i915,
 	unsigned int seq = 1;
 	int prev = -1, next = -1;
 
-	if (intel_gen(intel_get_drm_devid(i915)) < 8)
+	if (intel_gen(i915) < 8)
 		execbuf.flags |= I915_EXEC_SECURE;
 
 	gem_execbuf_wr(i915, &execbuf);
@@ -1154,7 +1154,7 @@ static void deadline(int i915, const intel_ctx_cfg_t *cfg,
 	obj[0] = delay_create(i915, delay_ctx, &pe, parent_ns);
 	if (flags & DL_PRIO)
 		gem_context_set_priority(i915, delay_ctx->id, 1023);
-	if (intel_gen(intel_get_drm_devid(i915)) < 8)
+	if (intel_gen(i915) < 8)
 		execbuf.flags |= I915_EXEC_SECURE;
 	for (int n = 1; n <= 5; n++) {
 		int timeline = sw_sync_timeline_create();

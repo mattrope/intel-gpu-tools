@@ -644,7 +644,7 @@ bool gem_engine_can_block_copy(int i915, const struct intel_execution_engine2 *e
 		return false;
 
 	if (!gem_engine_has_known_capability(i915, engine->name, "block_copy"))
-		return intel_gen(intel_get_drm_devid(i915)) >= 12;
+		return intel_gen(i915) >= 12;
 
 	return gem_engine_has_capability(i915, engine->name, "block_copy");
 }
@@ -655,7 +655,7 @@ uint32_t gem_engine_mmio_base(int i915, const char *engine)
 
 	if (gem_engine_property_scanf(i915, engine, "mmio_base",
 				      "%x", &mmio) < 0) {
-		int gen = intel_gen(intel_get_drm_devid(i915));
+		int gen = intel_gen(i915);
 
 		/* The layout of xcs1+ is unreliable -- hence the property! */
 		if (!strcmp(engine, "rcs0")) {

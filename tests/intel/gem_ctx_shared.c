@@ -292,7 +292,7 @@ static void exhaust_shared_gtt(int i915, unsigned int flags)
 static void exec_shared_gtt(int i915, const intel_ctx_cfg_t *cfg,
 			    unsigned int ring)
 {
-	const unsigned int gen = intel_gen(intel_get_drm_devid(i915));
+	const unsigned int gen = intel_gen(i915);
 	const uint32_t bbe = MI_BATCH_BUFFER_END;
 	struct drm_i915_gem_exec_object2 obj = {};
 	struct drm_i915_gem_execbuffer2 execbuf = {
@@ -556,7 +556,7 @@ static void store_dword(int i915, uint64_t ahnd, const intel_ctx_t *ctx,
 			uint32_t cork, uint64_t cork_size,
 			unsigned write_domain)
 {
-	const unsigned int gen = intel_gen(intel_get_drm_devid(i915));
+	const unsigned int gen = intel_gen(i915);
 	struct drm_i915_gem_exec_object2 obj[3];
 	struct drm_i915_gem_relocation_entry reloc;
 	struct drm_i915_gem_execbuffer2 execbuf;
@@ -683,7 +683,7 @@ static uint32_t store_timestamp(int i915,
 				int fence,
 				int offset)
 {
-	const bool r64b = intel_gen(intel_get_drm_devid(i915)) >= 8;
+	const bool r64b = intel_gen(i915) >= 8;
 	uint32_t handle = gem_create(i915, 4096);
 	struct drm_i915_gem_exec_object2 obj = {
 		.handle = handle,
@@ -714,7 +714,7 @@ static uint32_t store_timestamp(int i915,
 		MI_BATCH_BUFFER_END
 	};
 
-	igt_require(intel_gen(intel_get_drm_devid(i915)) >= 7);
+	igt_require(intel_gen(i915) >= 7);
 
 	gem_write(i915, handle, 0, batch, sizeof(batch));
 	obj.relocs_ptr = to_user_pointer(&reloc);

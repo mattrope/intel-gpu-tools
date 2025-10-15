@@ -801,7 +801,7 @@ oa_report_ctx_is_valid(uint32_t *report)
 		return false; /* TODO */
 	} else if (IS_GEN8(devid)) {
 		return report[0] & (1ul << 25);
-	} else if (intel_gen(devid) >= 9) {
+	} else if (intel_gen(drm_fd) >= 9) {
 		return report[0] & (1ul << 16);
 	}
 
@@ -1045,7 +1045,7 @@ accumulate_reports(struct accumulator *accumulator,
 	uint64_t *deltas = accumulator->deltas;
 	int idx = 0;
 
-	if (intel_gen(devid) >= 8) {
+	if (intel_gen(drm_fd) >= 8) {
 		/* timestamp */
 		deltas[idx] += oa_timestamp_delta(end, start, accumulator->format);
 		idx++;
@@ -1092,7 +1092,7 @@ accumulator_print(struct accumulator *accumulator, const char *title)
 	int idx = 0;
 
 	igt_debug("%s:\n", title);
-	if (intel_gen(devid) >= 8) {
+	if (intel_gen(drm_fd) >= 8) {
 		igt_debug("\ttime delta = %"PRIu64"\n", deltas[idx++]);
 		igt_debug("\tclock cycle delta = %"PRIu64"\n", deltas[idx++]);
 
@@ -1731,7 +1731,7 @@ print_reports(uint32_t *oa_report0, uint32_t *oa_report1, int fmt)
 			  clock0, clock1, clock1 - clock0);
 	}
 
-	if (intel_gen(devid) >= 8) {
+	if (intel_gen(drm_fd) >= 8) {
 		uint32_t slice_freq0, slice_freq1, unslice_freq0, unslice_freq1;
 		const char *reason0 = gen8_read_report_reason(oa_report0);
 		const char *reason1 = gen8_read_report_reason(oa_report1);
@@ -1834,7 +1834,7 @@ print_report(uint32_t *report, int fmt)
 		igt_debug("CLOCK: %"PRIu64"\n", clock);
 	}
 
-	if (intel_gen(devid) >= 8) {
+	if (intel_gen(drm_fd) >= 8) {
 		uint32_t slice_freq, unslice_freq;
 		const char *reason = gen8_read_report_reason(report);
 
@@ -1934,7 +1934,6 @@ enum load {
 #define LOAD_HELPER_PAUSE_USEC 500
 
 static struct load_helper {
-	int devid;
 	struct buf_ops *bops;
 	uint32_t context_id;
 	struct intel_bb *ibb;
@@ -2014,12 +2013,10 @@ static void load_helper_init(void)
 		return;
 	}
 
-	lh.devid = intel_get_drm_devid(drm_fd);
-
 	/* MI_STORE_DATA can only use GTT address on gen4+/g33 and needs
 	 * snoopable mem on pre-gen6. Hence load-helper only works on gen6+, but
 	 * that's also all we care about for the rps testcase*/
-	igt_assert(intel_gen(lh.devid) >= 6);
+	igt_assert(intel_gen(drm_fd) >= 6);
 
 	lh.bops = buf_ops_create(drm_fd);
 
@@ -2487,7 +2484,7 @@ test_blocking(uint64_t requested_oa_period,
 		 * periodic sampling and we don't want these extra reads to
 		 * cause the test to fail...
 		 */
-		if (intel_gen(devid) >= 8) {
+		if (intel_gen(drm_fd) >= 8) {
 			for (int offset = 0; offset < ret; offset += header->size) {
 				header = (void *)(buf + offset);
 
@@ -2672,7 +2669,7 @@ test_polling(uint64_t requested_oa_period,
 		 * periodic sampling and we don't want these extra reads to
 		 * cause the test to fail...
 		 */
-		if (intel_gen(devid) >= 8) {
+		if (intel_gen(drm_fd) >= 8) {
 			for (int offset = 0; offset < ret; offset += header->size) {
 				header = (void *)(buf + offset);
 
@@ -3659,7 +3656,7 @@ emit_stall_timestamp_and_rpc(struct intel_bb *ibb,
 
 	intel_bb_add_intel_buf(ibb, dst, true);
 
-	if (intel_gen(devid) >= 8)
+	if (intel_gen(drm_fd) >= 8)
 		intel_bb_out(ibb, GFX_OP_PIPE_CONTROL(6));
 	else
 		intel_bb_out(ibb, GFX_OP_PIPE_CONTROL(5));
@@ -4809,7 +4806,7 @@ make_valid_reduced_sseu_config(struct drm_i915_gem_context_param_sseu default_ss
 {
 	struct drm_i915_gem_context_param_sseu sseu = default_sseu;
 
-	if (intel_gen(devid) == 11) {
+	if (intel_gen(drm_fd) == 11) {
 		/*
 		 * On Gen11 there are restrictions on what subslices
 		 * can be disabled, notably we're not able to enable
@@ -5173,7 +5170,7 @@ test_create_destroy_userspace_config(void)
 	config.mux_regs_ptr = to_user_pointer(mux_regs);
 
 	/* Flex EU counters are only available on gen8+ */
-	if (intel_gen(devid) >= 8) {
+	if (intel_gen(drm_fd) >= 8) {
 		for (i = 0; i < ARRAY_SIZE(flex_regs) / 2; i++) {
 			flex_regs[i * 2] = 0xe458; /* EU_PERF_CNTL0 */
 			flex_regs[i * 2 + 1] = 0x0;
@@ -5252,7 +5249,7 @@ test_whitelisted_registers_userspace_config(void)
 	memset(&config, 0, sizeof(config));
 	memcpy(config.uuid, uuid, sizeof(config.uuid));
 
-	if (intel_gen(devid) >= 12) {
+	if (intel_gen(drm_fd) >= 12) {
 		oa_start_trig1 = 0xd900;
 		oa_start_trig8 = 0xd91c;
 		oa_report_trig1 = 0xd920;
@@ -5278,7 +5275,7 @@ test_whitelisted_registers_userspace_config(void)
 	}
 	config.boolean_regs_ptr = (uintptr_t) b_counters_regs;
 
-	if (intel_gen(devid) >= 8) {
+	if (intel_gen(drm_fd) >= 8) {
 		/* Flex EU registers, only from Gen8+. */
 		for (i = 0; i < ARRAY_SIZE(flex); i++) {
 			flex_regs[config.n_flex_regs * 2] = flex[i];
@@ -5306,7 +5303,7 @@ test_whitelisted_registers_userspace_config(void)
 		mux_regs[i++] = 0;
 	}
 
-	if (intel_gen(devid) >= 8 && !IS_CHERRYVIEW(devid)) {
+	if (intel_gen(drm_fd) >= 8 && !IS_CHERRYVIEW(devid)) {
 		/* NOA_CONFIG */
 		mux_regs[i++] = 0xD04;
 		mux_regs[i++] = 0;
@@ -5327,7 +5324,7 @@ test_whitelisted_registers_userspace_config(void)
 		mux_regs[i++] = 0;
 	}
 
-	if (intel_gen(devid) <= 11) {
+	if (intel_gen(drm_fd) <= 11) {
 		/* HALF_SLICE_CHICKEN2 (shared with kernel workaround) */
 		mux_regs[i++] = 0xE180;
 		mux_regs[i++] = 0;
@@ -5951,7 +5948,7 @@ igt_main
 	igt_describe("Test that reason field in OA reports is never 0 on Gen8+");
 	igt_subtest_with_dynamic("non-zero-reason") {
 		/* Reason field is only available on Gen8+ */
-		igt_require(intel_gen(devid) >= 8);
+		igt_require(intel_gen(drm_fd) >= 8);
 		__for_random_engine_in_each_group(perf_oa_groups, ctx, e)
 			test_non_zero_reason(e);
 	}
@@ -6029,7 +6026,7 @@ igt_main
 		test_short_reads();
 
 	igt_subtest("mi-rpc") {
-		igt_require(intel_gen(devid) < 12);
+		igt_require(intel_gen(drm_fd) < 12);
 		test_mi_rpc();
 	}
 
@@ -6048,7 +6045,7 @@ igt_main
 		 *
 		 * For gen12 implement a separate test that uses only OAR
 		 */
-		igt_require(intel_gen(devid) >= 8 && intel_gen(devid) < 12);
+		igt_require(intel_gen(drm_fd) >= 8 && intel_gen(drm_fd) < 12);
 		igt_require_f(render_copy, "no render-copy function\n");
 		gen8_test_single_ctx_render_target_writes_a_counter();
 	}
@@ -6056,7 +6053,7 @@ igt_main
 	igt_subtest_group {
 		igt_describe("Test MI REPORT PERF COUNT for Gen 12");
 		igt_subtest_with_dynamic("gen12-mi-rpc") {
-			igt_require(intel_gen(devid) >= 12);
+			igt_require(intel_gen(drm_fd) >= 12);
 			igt_require(has_class_instance(drm_fd, I915_ENGINE_CLASS_RENDER, 0));
 			__for_each_render_engine(drm_fd, e)
 				gen12_test_mi_rpc(e);
@@ -6064,14 +6061,14 @@ igt_main
 
 		igt_describe("Test OA TLB invalidate");
 		igt_subtest_with_dynamic("gen12-oa-tlb-invalidate") {
-			igt_require(intel_gen(devid) >= 12);
+			igt_require(intel_gen(drm_fd) >= 12);
 			__for_random_engine_in_each_group(perf_oa_groups, ctx, e)
 				gen12_test_oa_tlb_invalidate(e);
 		}
 
 		igt_describe("Measure performance for a specific context using OAR in Gen 12");
 		igt_subtest_with_dynamic("gen12-unprivileged-single-ctx-counters") {
-			igt_require(intel_gen(devid) >= 12);
+			igt_require(intel_gen(drm_fd) >= 12);
 			igt_require(has_class_instance(drm_fd, I915_ENGINE_CLASS_RENDER, 0));
 			igt_require_f(render_copy, "no render-copy function\n");
 			__for_each_render_engine(drm_fd, e)
@@ -6092,13 +6089,13 @@ igt_main
 		 */
 		igt_describe("Verify exclusivity of perf streams with sample oa option");
 		igt_subtest("gen12-group-exclusive-stream-sample-oa") {
-			igt_require(intel_gen(devid) >= 12);
+			igt_require(intel_gen(drm_fd) >= 12);
 			test_group_exclusive_stream(ctx, true);
 		}
 
 		igt_describe("Verify exclusivity of perf streams with ctx handle");
 		igt_subtest("gen12-group-exclusive-stream-ctx-handle") {
-			igt_require(intel_gen(devid) >= 12);
+			igt_require(intel_gen(drm_fd) >= 12);
 			test_group_exclusive_stream(ctx, false);
 		}
 

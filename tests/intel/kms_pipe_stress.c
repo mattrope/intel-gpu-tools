@@ -819,7 +819,7 @@ static void prepare_test(struct data *data)
 
 	create_framebuffers(data);
 
-	if (intel_gen(intel_get_drm_devid(data->drm_fd)) > 9)
+	if (intel_gen(data->drm_fd) > 9)
 		start_gpu_threads(data);
 }
 
@@ -827,7 +827,7 @@ static void finish_test(struct data *data)
 {
 	int i;
 
-	if (intel_gen(intel_get_drm_devid(data->drm_fd)) > 9)
+	if (intel_gen(data->drm_fd) > 9)
 		stop_gpu_threads(data);
 
 	/*

@@ -164,7 +164,7 @@ static void verify_reloc(int fd, uint32_t handle,
 {
 	if (VERIFY) {
 		uint64_t target = 0;
-		if (intel_gen(intel_get_drm_devid(fd)) >= 8)
+		if (intel_gen(fd) >= 8)
 			gem_read(fd, handle, reloc->offset, &target, 8);
 		else
 			gem_read(fd, handle, reloc->offset, &target, 4);
@@ -203,7 +203,7 @@ static void init_hang(struct hang *h, int fd, const intel_ctx_cfg_t *cfg)
 	h->fd = drm_reopen_driver(fd);
 	igt_allow_hang(h->fd, 0, 0);
 
-	gen = intel_gen(intel_get_drm_devid(h->fd));
+	gen = intel_gen(h->fd);
 
 	if (gem_has_contexts(fd)) {
 		h->ctx = intel_ctx_create(h->fd, cfg);
@@ -293,7 +293,7 @@ static void whisper(int fd, const intel_ctx_t *ctx,
 		    unsigned engine, unsigned flags)
 {
 	const uint32_t bbe = MI_BATCH_BUFFER_END;
-	const unsigned int gen = intel_gen(intel_get_drm_devid(fd));
+	const unsigned int gen = intel_gen(fd);
 	const unsigned int ncpus = sysconf(_SC_NPROCESSORS_ONLN);
 	struct drm_i915_gem_exec_object2 batches[QLEN];
 	struct drm_i915_gem_relocation_entry inter[QLEN];

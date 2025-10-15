@@ -663,7 +663,7 @@ static void write_dword(int fd,
 			uint64_t target_offset,
 			uint32_t value)
 {
-	unsigned int gen = intel_gen(intel_get_drm_devid(fd));
+	unsigned int gen = intel_gen(fd);
 	struct drm_i915_gem_execbuffer2 execbuf;
 	struct drm_i915_gem_exec_object2 obj[2];
 	struct drm_i915_gem_relocation_entry reloc;
@@ -865,7 +865,7 @@ static void check_bo(int fd, uint32_t handle)
 
 static void active(int fd, const intel_ctx_t *ctx, unsigned engine)
 {
-	const unsigned int gen = intel_gen(intel_get_drm_devid(fd));
+	const unsigned int gen = intel_gen(fd);
 	struct drm_i915_gem_relocation_entry reloc;
 	struct drm_i915_gem_exec_object2 obj[2];
 	struct drm_i915_gem_execbuffer2 execbuf;
@@ -944,7 +944,7 @@ static void active(int fd, const intel_ctx_t *ctx, unsigned engine)
 
 static bool has_64b_reloc(int fd)
 {
-	return intel_gen(intel_get_drm_devid(fd)) >= 8;
+	return intel_gen(fd) >= 8;
 }
 
 #define NORELOC 1
@@ -1268,7 +1268,7 @@ static void basic_softpin(int fd)
 static uint64_t concurrent_relocs(int i915, int idx, int count)
 {
 	struct drm_i915_gem_relocation_entry *reloc;
-	const unsigned int gen = intel_gen(intel_get_drm_devid(i915));
+	const unsigned int gen = intel_gen(i915);
 	unsigned long sz;
 	int offset;
 
@@ -1371,7 +1371,7 @@ static void concurrent_child(int i915, const intel_ctx_t *ctx,
 
 static uint32_t create_concurrent_batch(int i915, unsigned int count)
 {
-	const unsigned int gen = intel_gen(intel_get_drm_devid(i915));
+	const unsigned int gen = intel_gen(i915);
 	size_t sz = ALIGN(4 * (1 + 4 * count), 4096);
 	uint32_t handle = gem_create(i915, sz);
 	uint32_t *map, *cs;

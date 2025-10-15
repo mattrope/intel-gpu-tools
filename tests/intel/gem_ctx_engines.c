@@ -474,7 +474,7 @@ static void independent(int i915, const intel_ctx_t *base_ctx,
 			const struct intel_execution_engine2 *e)
 {
 #define RCS_TIMESTAMP (mmio_base + 0x358)
-	const unsigned int gen = intel_gen(intel_get_drm_devid(i915));
+	const unsigned int gen = intel_gen(i915);
 	unsigned int mmio_base = gem_engine_mmio_base(i915, e->name);
 	const int has_64bit_reloc = gen >= 8;
 	I915_DEFINE_CONTEXT_PARAM_ENGINES(engines, I915_EXEC_RING_MASK + 1);
@@ -571,7 +571,7 @@ static void independent(int i915, const intel_ctx_t *base_ctx,
 
 static void independent_all(int i915, const intel_ctx_t *ctx)
 {
-	const unsigned int gen = intel_gen(intel_get_drm_devid(i915));
+	const unsigned int gen = intel_gen(i915);
 	const struct intel_execution_engine2 *e;
 	igt_spin_t *spin = NULL;
 	uint64_t ahnd = get_reloc_ahnd(i915, ctx->id);

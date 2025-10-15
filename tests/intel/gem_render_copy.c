@@ -223,7 +223,7 @@ copy_from_linear_buf(data_t *data, struct intel_buf *src, struct intel_buf *dst)
 static void *linear_copy_ccs(data_t *data, struct intel_buf *buf)
 {
 	void *ccs_data, *linear;
-	unsigned int gen = intel_gen(data->devid);
+	unsigned int gen = intel_gen(data->drm_fd);
 	int ccs_size = intel_buf_ccs_width(gen, buf) *
 		intel_buf_ccs_height(gen, buf);
 	int buf_size = intel_buf_size(buf);
@@ -362,7 +362,7 @@ scratch_buf_check_all(data_t *data,
 static void scratch_buf_ccs_check(data_t *data,
 				  struct intel_buf *buf)
 {
-	unsigned int gen = intel_gen(data->devid);
+	unsigned int gen = intel_gen(data->drm_fd);
 	int ccs_size = intel_buf_ccs_width(gen, buf) *
 		intel_buf_ccs_height(gen, buf);
 	uint8_t *linear;
@@ -460,12 +460,12 @@ static void test(data_t *data, uint32_t src_tiling, uint32_t dst_tiling,
 		   dst_compression == I915_COMPRESSION_NONE);
 
 	/* no Yf before gen9 */
-	if (intel_gen(data->devid) < 9)
+	if (intel_gen(data->drm_fd) < 9)
 		num_src--;
 
 	if (src_tiling == I915_TILING_Yf || dst_tiling == I915_TILING_Yf ||
 	    src_compressed || dst_compressed)
-		igt_require(intel_gen(data->devid) >= 9);
+		igt_require(intel_gen(data->drm_fd) >= 9);
 
 	ibb = intel_bb_create(data->drm_fd, 4096);
 

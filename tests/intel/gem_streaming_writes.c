@@ -94,7 +94,7 @@ IGT_TEST_DESCRIPTION("Test of streaming writes into active GPU sources");
 
 static void test_streaming(int fd, int mode, int sync)
 {
-	const bool has_64bit_addr = intel_gen(intel_get_drm_devid(fd)) >= 8;
+	const bool has_64bit_addr = intel_gen(fd) >= 8;
 	const bool do_relocs = gem_has_relocations(fd);
 	struct drm_i915_gem_execbuffer2 execbuf;
 	struct drm_i915_gem_exec_object2 exec[3];
@@ -274,7 +274,7 @@ static void test_streaming(int fd, int mode, int sync)
 
 static void test_batch(int fd, int mode, int reverse)
 {
-	const bool has_64bit_addr = intel_gen(intel_get_drm_devid(fd)) >= 8;
+	const bool has_64bit_addr = intel_gen(fd) >= 8;
 	const bool do_relocs = gem_has_relocations(fd);
 	struct drm_i915_gem_execbuffer2 execbuf;
 	struct drm_i915_gem_exec_object2 exec[3];

@@ -1052,7 +1052,7 @@ static void do_intel_bb_blit(struct buf_ops *bops, int loops, uint32_t tiling)
 	gem_require_blitter(i915);
 
 	/* We'll fix it for gen2/3 later. */
-	igt_require(intel_gen(intel_get_drm_devid(i915)) > 3);
+	igt_require(intel_gen(i915) > 3);
 
 	for (i = 0; i < loops; i++) {
 		fails += __do_intel_bb_blit(bops, tiling);
@@ -1313,13 +1313,12 @@ static int render(struct buf_ops *bops, uint32_t tiling, bool do_reloc,
 	int i915 = buf_ops_get_fd(bops);
 	uint32_t fails = 0;
 	char name[128];
-	uint32_t devid = intel_get_drm_devid(i915);
 	igt_render_copyfunc_t render_copy = NULL;
 
-	igt_debug("%s() gen: %d\n", __func__, intel_gen(devid));
+	igt_debug("%s() gen: %d\n", __func__, intel_gen(i915));
 
 	/* Don't use relocations on gen12+ */
-	igt_require((do_reloc && intel_gen(devid) < 12) ||
+	igt_require((do_reloc && intel_gen(i915) < 12) ||
 		    !do_reloc);
 
 	if (do_reloc)

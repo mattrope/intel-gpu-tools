@@ -112,7 +112,7 @@ update_batch(int fd, uint32_t bb_handle,
 	     struct drm_i915_gem_relocation_entry *reloc,
 	     uint64_t dst_offset, uint64_t src_offset)
 {
-	const unsigned int gen = intel_gen(intel_get_drm_devid(fd));
+	const unsigned int gen = intel_gen(fd);
 	const bool has_64b_reloc = gen >= 8;
 	uint32_t *batch;
 	uint32_t pitch;
@@ -202,7 +202,7 @@ static void run_test(int fd, int count, uint64_t end)
 	memset(&eb, 0, sizeof(eb));
 	eb.buffers_ptr = to_user_pointer(obj);
 	eb.buffer_count = ARRAY_SIZE(obj);
-	if (intel_gen(intel_get_drm_devid(fd)) >= 6)
+	if (intel_gen(fd) >= 6)
 		eb.flags = I915_EXEC_BLT;
 
 	bo = calloc(count,

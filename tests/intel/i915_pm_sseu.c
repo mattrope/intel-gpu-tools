@@ -300,7 +300,7 @@ gem_init(void)
 	gem.init = 1;
 
 	gem.devid = intel_get_drm_devid(gem.drm_fd);
-	gem.gen = intel_gen(gem.devid);
+	gem.gen = intel_gen(gem.drm_fd);
 	igt_require_f(gem.gen >= 8,
 		      "SSEU power gating only relevant for Gen8+");
 

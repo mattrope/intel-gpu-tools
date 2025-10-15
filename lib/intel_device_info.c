@@ -758,20 +758,6 @@ unsigned intel_graphics_ver_from_devid(uint16_t devid)
 }
 
 /**
- * intel_gen:
- * @devid: pci device id
- *
- * Computes the Intel GFX generation for the given device id.
- *
- * Returns:
- * The GFX generation on successful lookup, -1u on failure.
- */
-unsigned intel_gen(uint16_t devid)
-{
-	return intel_get_device_info(devid)->graphics_ver ?: -1u;
-}
-
-/**
  * intel_display_ver:
  * @devid: pci device id
  *

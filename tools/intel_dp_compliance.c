@@ -844,7 +844,7 @@ int main(int argc, char **argv)
 	set_termio_mode();
 
 	drm_fd = drm_open_driver(DRIVER_ANY);
-	gen = intel_gen(intel_get_drm_devid(drm_fd));
+	gen = intel_gen(drm_fd);
 
 	kmstest_set_vt_graphics_mode();
 	setup_debugfs_files();

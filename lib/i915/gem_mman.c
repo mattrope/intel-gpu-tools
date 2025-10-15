@@ -738,7 +738,7 @@ uint64_t gem_mappable_aperture_size(int fd)
 	struct pci_device *pci_dev = igt_device_get_pci_device(fd);
 	int bar;
 
-	if (intel_gen(pci_dev->device_id) < 3)
+	if (intel_gen(fd) < 3)
 		bar = 0;
 	else
 		bar = 2;

@@ -293,7 +293,7 @@ static const struct intel_execution_engine2 *find_engine(const char *name)
 static int register_srm(struct config *config, struct reg *reg,
 			uint32_t *val_in)
 {
-	const int gen = intel_gen(config->devid);
+	const int gen = intel_gen(config->fd);
 	const bool r64b = gen >= 8;
 	const uint32_t ctx = 0;
 	struct drm_i915_gem_exec_object2 obj[2];

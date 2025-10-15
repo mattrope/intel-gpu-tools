@@ -176,7 +176,7 @@ static uint32_t __store_dword(int fd, uint64_t ahnd, const intel_ctx_t *ctx,
 			      uint32_t cork, uint64_t cork_offset,
 			      int fence, unsigned write_domain)
 {
-	const unsigned int gen = intel_gen(intel_get_drm_devid(fd));
+	const unsigned int gen = intel_gen(fd);
 	struct drm_i915_gem_exec_object2 obj[3];
 	struct drm_i915_gem_relocation_entry reloc;
 	struct drm_i915_gem_execbuffer2 execbuf;
@@ -659,7 +659,7 @@ static void timeslice(int i915, const intel_ctx_cfg_t *cfg,
 	 */
 
 	igt_require(gem_scheduler_has_timeslicing(i915));
-	igt_require(intel_gen(intel_get_drm_devid(i915)) >= 8);
+	igt_require(intel_gen(i915) >= 8);
 
 	ctx[0] = intel_ctx_create(i915, cfg);
 	obj.handle = timeslicing_batches(i915, &offset);
@@ -761,7 +761,7 @@ static void timesliceN(int i915, const intel_ctx_cfg_t *cfg,
 	 */
 
 	igt_require(gem_scheduler_has_timeslicing(i915));
-	igt_require(intel_gen(intel_get_drm_devid(i915)) >= 8);
+	igt_require(intel_gen(i915) >= 8);
 
 	/* No coupling between requests; free to timeslice */
 
@@ -796,7 +796,7 @@ static void lateslice(int i915, const intel_ctx_cfg_t *cfg,
 	uint64_t ahnd[3];
 
 	igt_require(gem_scheduler_has_timeslicing(i915));
-	igt_require(intel_gen(intel_get_drm_devid(i915)) >= 8);
+	igt_require(intel_gen(i915) >= 8);
 
 	ctx = intel_ctx_create(i915, cfg);
 	ahnd[0] = get_reloc_ahnd(i915, ctx->id);
@@ -909,7 +909,7 @@ static void submit_slice(int i915, const intel_ctx_cfg_t *cfg,
 	 */
 
 	igt_require(gem_scheduler_has_timeslicing(i915));
-	igt_require(intel_gen(intel_get_drm_devid(i915)) >= 8);
+	igt_require(intel_gen(i915) >= 8);
 	igt_require(gem_has_vm(i915));
 
 	engine_cfg.vm = gem_vm_create(i915);
@@ -1277,7 +1277,7 @@ static void semaphore_resolve(int i915, const intel_ctx_cfg_t *cfg,
 static void semaphore_noskip(int i915, const intel_ctx_cfg_t *cfg,
 			     unsigned long flags)
 {
-	const unsigned int gen = intel_gen(intel_get_drm_devid(i915));
+	const unsigned int gen = intel_gen(i915);
 	const struct intel_execution_engine2 *outer, *inner;
 	const intel_ctx_t *ctx0, *ctx1;
 	uint64_t ahnd;
@@ -1371,7 +1371,7 @@ noreorder(int i915, const intel_ctx_cfg_t *cfg,
 	  unsigned int engine, int prio, unsigned int flags)
 #define CORKED 0x1
 {
-	const unsigned int gen = intel_gen(intel_get_drm_devid(i915));
+	const unsigned int gen = intel_gen(i915);
 	const struct intel_execution_engine2 *e;
 	struct drm_i915_gem_exec_object2 obj = {
 		.handle = gem_create(i915, 4096),
@@ -2305,7 +2305,7 @@ static void wide(int fd, const intel_ctx_cfg_t *cfg, unsigned ring)
 static void reorder_wide(int fd, const intel_ctx_cfg_t *cfg, unsigned ring)
 {
 	const unsigned int ring_size = gem_submission_measure(fd, cfg, ring);
-	const unsigned int gen = intel_gen(intel_get_drm_devid(fd));
+	const unsigned int gen = intel_gen(fd);
 	const int priorities[] = { MIN_PRIO, MAX_PRIO };
 	struct drm_i915_gem_relocation_entry reloc;
 	struct drm_i915_gem_exec_object2 obj[2];
@@ -3066,7 +3066,7 @@ static int cmp_u32(const void *A, const void *B)
 static uint32_t read_ctx_timestamp(int i915, const intel_ctx_t *ctx,
 				   const struct intel_execution_engine2 *e)
 {
-	const int use_64b = intel_gen(intel_get_drm_devid(i915)) >= 8;
+	const int use_64b = intel_gen(i915) >= 8;
 	const uint32_t base = gem_engine_mmio_base(i915, e->name);
 	struct drm_i915_gem_relocation_entry reloc;
 	struct drm_i915_gem_exec_object2 obj = {

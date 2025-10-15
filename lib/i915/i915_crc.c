@@ -135,7 +135,7 @@ static void fill_batch(int i915, uint32_t bb_handle, uint64_t bb_offset,
 		       uint64_t table_offset, uint64_t data_offset, uint32_t data_size)
 {
 	uint32_t *bb, *batch, *jmp;
-	const unsigned int gen = intel_gen(intel_get_drm_devid(i915));
+	const unsigned int gen = intel_gen(i915);
 	const int use_64b = gen >= 8;
 	uint64_t offset;
 	uint64_t crc = USERDATA(table_offset, 0);

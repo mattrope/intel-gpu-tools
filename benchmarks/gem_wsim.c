@@ -355,7 +355,7 @@ static uint64_t ns_to_ctx_ticks(uint64_t ns)
 
 	if (!f) {
 		f = read_timestamp_frequency(fd);
-		if (intel_gen(intel_get_drm_devid(fd)) == 11)
+		if (intel_gen(fd) == 11)
 			f = 12500000; /* icl!!! are you feeling alright? */
 	}
 
@@ -933,7 +933,7 @@ parse_duration(unsigned int nr_steps, struct duration *dur, double scale_dur, ch
 	long tmpl;
 
 	if (field[0] == '*') {
-		if (intel_gen(intel_get_drm_devid(fd)) < 8) {
+		if (intel_gen(fd) < 8) {
 			wsim_err("Infinite batch at step %u needs Gen8+!\n", nr_steps);
 			return -1;
 		}
@@ -1533,7 +1533,7 @@ static uint32_t mmio_base(int i915, const intel_engine_t *engine, int gen)
 
 static unsigned int create_bb(struct w_step *w, int self)
 {
-	const int gen = intel_gen(intel_get_drm_devid(fd));
+	const int gen = intel_gen(fd);
 	const uint32_t base = mmio_base(fd, &w->engine, gen);
 #define CS_GPR(x) (base + 0x600 + 8 * (x))
 #define TIMESTAMP (base + 0x3a8)
@@ -2133,7 +2133,7 @@ static int prepare_contexts(unsigned int id, struct workload *wrk)
 					wsim_err("Load balancing needs an engine map!\n");
 					return 1;
 				}
-				if (intel_gen(intel_get_drm_devid(fd)) < 11) {
+				if (intel_gen(fd) < 11) {
 					wsim_err("Load balancing needs relative mmio support, gen11+!\n");
 					return 1;
 				}

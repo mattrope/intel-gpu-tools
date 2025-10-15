@@ -2631,7 +2631,7 @@ static int read_ctx_timestamp_frequency(int i915)
 		.value = &value,
 		.param = I915_PARAM_CS_TIMESTAMP_FREQUENCY,
 	};
-	if (intel_gen(intel_get_drm_devid(i915)) != 11)
+	if (intel_gen(i915) != 11)
 		ioctl(i915, DRM_IOCTL_I915_GETPARAM, &gp);
 	return value;
 }
@@ -2719,7 +2719,7 @@ static void __fairslice(int i915,
 static void fairslice(int i915)
 {
 	/* Relative CS mmio */
-	igt_require(intel_gen(intel_get_drm_devid(i915)) >= 11);
+	igt_require(intel_gen(i915) >= 11);
 
 	for (int class = 0; class < 32; class++) {
 		struct i915_engine_class_instance *ci;

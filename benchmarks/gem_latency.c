@@ -452,7 +452,7 @@ static int run(int seconds,
 #endif
 
 	fd = drm_open_driver(DRIVER_INTEL);
-	gen = intel_gen(intel_get_drm_devid(fd));
+	gen = intel_gen(fd);
 	if (gen < 6)
 		return IGT_EXIT_SKIP; /* Needs BCS timestamp */
 

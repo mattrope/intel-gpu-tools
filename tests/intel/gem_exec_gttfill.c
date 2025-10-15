@@ -141,7 +141,7 @@ static void submit(int fd, uint64_t ahnd, unsigned int gen,
 
 static void fillgtt(int fd, const intel_ctx_t *ctx, unsigned ring, int timeout)
 {
-	const unsigned int gen = intel_gen(intel_get_drm_devid(fd));
+	const unsigned int gen = intel_gen(fd);
 	struct drm_i915_gem_execbuffer2 execbuf;
 	struct drm_i915_gem_relocation_entry reloc[2];
 	unsigned engines[I915_EXEC_RING_MASK + 1];

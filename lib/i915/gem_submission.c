@@ -62,7 +62,7 @@
  */
 unsigned gem_submission_method(int fd)
 {
-	const int gen = intel_gen(intel_get_drm_devid(fd));
+	const int gen = intel_gen(fd);
 	unsigned method = GEM_SUBMISSION_RINGBUF;
 	int dir;
 	uint32_t value = 0;
@@ -210,7 +210,7 @@ int gem_cmdparser_version(int i915)
 bool gem_engine_has_cmdparser(int i915, const intel_ctx_cfg_t *cfg,
 			      unsigned int engine)
 {
-	const int gen = intel_gen(intel_get_drm_devid(i915));
+	const int gen = intel_gen(i915);
 	const int parser_version = gem_cmdparser_version(i915);
 	const int class = intel_ctx_cfg_engine_class(cfg, engine);
 
@@ -232,7 +232,7 @@ bool gem_has_blitter(int i915)
 	unsigned int blt;
 
 	blt = 0;
-	if (intel_gen(intel_get_drm_devid(i915)) >= 6)
+	if (intel_gen(i915) >= 6)
 		blt = I915_EXEC_BLT;
 
 	return gem_has_ring(i915, blt);
@@ -245,7 +245,7 @@ void gem_require_blitter(int i915)
 
 static bool gem_engine_has_immutable_submission(int i915, int class)
 {
-	const int gen = intel_gen(intel_get_drm_devid(i915));
+	const int gen = intel_gen(15);
         int parser_version;
 
 	parser_version = gem_cmdparser_version(i915);

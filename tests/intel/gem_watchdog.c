@@ -333,7 +333,7 @@ static void delay(int i915,
 		  uint64_t addr,
 		  uint64_t ns)
 {
-	const int use_64b = intel_gen(intel_get_drm_devid(i915)) >= 8;
+	const int use_64b = intel_gen(i915) >= 8;
 	const uint32_t base = gem_engine_mmio_base(i915, e->name);
 #define CS_GPR(x) (base + 0x600 + 8 * (x))
 #define RUNTIME (base + 0x3a8)
@@ -467,7 +467,7 @@ far_delay(int i915, unsigned long delay, unsigned int target,
 	uint32_t handle = gem_create(i915, 4096);
 	unsigned long count, submit;
 
-	igt_require(intel_gen(intel_get_drm_devid(i915)) >= 8);
+	igt_require(intel_gen(i915) >= 8);
 	igt_require(gem_class_can_store_dword(i915, e->class));
 
 	fcntl(i915, F_SETFL, fcntl(i915, F_GETFL) | O_NONBLOCK);

@@ -190,7 +190,7 @@ static int run(int object, int batch, int time, int reps, int ncpus, unsigned fl
 	handle = gem_create(fd, size);
 	buf = gem_mmap__cpu(fd, handle, 0, size, PROT_WRITE);
 
-	gen = intel_gen(intel_get_drm_devid(fd));
+	gen = intel_gen(fd);
 	has_64bit_reloc = gen >= 8;
 
 	src = gem_create(fd, ALIGN(object, 4096));

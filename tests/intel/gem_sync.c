@@ -697,7 +697,7 @@ static void
 store_ring(int fd, const intel_ctx_t *ctx, unsigned ring,
 	   int num_children, int timeout)
 {
-	const unsigned int gen = intel_gen(intel_get_drm_devid(fd));
+	const unsigned int gen = intel_gen(fd);
 	struct intel_engine_data ied;
 	bool has_relocs = gem_has_relocations(fd);
 
@@ -797,7 +797,7 @@ static void
 switch_ring(int fd, const intel_ctx_t *ctx, unsigned ring,
 	    int num_children, int timeout)
 {
-	const unsigned int gen = intel_gen(intel_get_drm_devid(fd));
+	const unsigned int gen = intel_gen(fd);
 	struct intel_engine_data ied;
 	bool has_relocs = gem_has_relocations(fd);
 
@@ -981,7 +981,7 @@ static void
 __store_many(int fd, const intel_ctx_t *ctx, unsigned ring,
 	     int timeout, unsigned long *cycles)
 {
-	const unsigned int gen = intel_gen(intel_get_drm_devid(fd));
+	const unsigned int gen = intel_gen(fd);
 	const uint32_t bbe = MI_BATCH_BUFFER_END;
 	struct drm_i915_gem_exec_object2 object[2];
 	struct drm_i915_gem_execbuffer2 execbuf;
@@ -1191,7 +1191,7 @@ sync_all(int fd, const intel_ctx_t *ctx, int num_children, int timeout)
 static void
 store_all(int fd, const intel_ctx_t *ctx, int num_children, int timeout)
 {
-	const unsigned int gen = intel_gen(intel_get_drm_devid(fd));
+	const unsigned int gen = intel_gen(fd);
 	struct intel_engine_data ied;
 	bool has_relocs = gem_has_relocations(fd);
 

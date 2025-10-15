@@ -190,7 +190,7 @@ int main(int argc, char *argv[])
 
 	device = drm_open_driver(DRIVER_INTEL);
 	devid = intel_get_drm_devid(device);
-	if (intel_gen(devid) < 7 || IS_VALLEYVIEW(devid))
+	if (intel_gen(device) < 7 || IS_VALLEYVIEW(devid))
 		exit(77);
 
 	assert(intel_register_access_init(&mmio_data,

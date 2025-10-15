@@ -406,7 +406,7 @@ void igt_blitter_src_copy(int fd,
 	uint32_t batch_handle;
 	uint32_t src_pitch, dst_pitch;
 	uint32_t dst_reloc_offset, src_reloc_offset;
-	uint32_t gen = intel_gen(intel_get_drm_devid(fd));
+	uint32_t gen = intel_gen(fd);
 	uint64_t batch_offset, src_offset, dst_offset;
 	const bool has_64b_reloc = gen >= 8;
 	int i = 0;
@@ -665,7 +665,7 @@ igt_render_copyfunc_t igt_get_render_copyfunc(int fd)
 		copy = mtl_render_copyfunc;
 	else if (IS_DG2(devid))
 		copy = gen12p71_render_copyfunc;
-	else if (intel_gen(devid) >= 20)
+	else if (intel_gen(fd) >= 20)
 		copy = xe2_render_copyfunc;
 	else if (IS_GEN12(devid))
 		copy = gen12_render_copyfunc;
@@ -909,7 +909,7 @@ __intel_bb_create(int fd, uint32_t ctx, uint32_t vm, const intel_ctx_cfg_t *cfg,
 	igt_assert(ibb);
 
 	ibb->devid = intel_get_drm_devid(fd);
-	ibb->gen = intel_gen(ibb->devid);
+	ibb->gen = intel_gen(fd);
 	ibb->ctx = ctx;
 
 	ibb->fd = fd;
@@ -1087,7 +1087,7 @@ struct intel_bb *intel_bb_create_with_allocator(int fd, uint32_t ctx, uint32_t v
 
 static bool aux_needs_softpin(int fd)
 {
-	return intel_gen(intel_get_drm_devid(fd)) >= 12;
+	return intel_gen(fd) >= 12;
 }
 
 static bool has_ctx_cfg(struct intel_bb *ibb)

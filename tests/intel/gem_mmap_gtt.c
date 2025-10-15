@@ -1189,38 +1189,38 @@ test_hang_user(int i915)
 	intel_ctx_destroy(i915, ctx);
 }
 
-static int min_tile_width(uint32_t devid, int tiling)
+static int min_tile_width(int fd, int tiling)
 {
 	if (tiling < 0) {
-		if (intel_gen(devid) >= 4)
-			return 4096 - min_tile_width(devid, -tiling);
+		if (intel_gen(fd) >= 4)
+			return 4096 - min_tile_width(fd, -tiling);
 		else
 			return 1024;
 
 	}
 
-	if (intel_gen(devid) == 2)
+	if (intel_gen(fd) == 2)
 		return 128;
 	else if (tiling == I915_TILING_X)
 		return 512;
-	else if (IS_915(devid))
+	else if (IS_915(intel_get_drm_devid(fd)))
 		return 512;
 	else
 		return 128;
 }
 
-static int max_tile_width(uint32_t devid, int tiling)
+static int max_tile_width(int fd, int tiling)
 {
 	if (tiling < 0) {
-		if (intel_gen(devid) >= 4)
-			return 4096 + min_tile_width(devid, -tiling);
+		if (intel_gen(fd) >= 4)
+			return 4096 + min_tile_width(fd, -tiling);
 		else
 			return 2048;
 	}
 
-	if (intel_gen(devid) >= 7)
+	if (intel_gen(fd) >= 7)
 		return 256 << 10;
-	else if (intel_gen(devid) >= 4)
+	else if (intel_gen(fd) >= 4)
 		return 128 << 10;
 	else
 		return 8 << 10;
@@ -1252,8 +1252,7 @@ test_huge_bo(int fd, int huge, int tiling)
 	char *tiled_pattern;
 	char *linear_pattern;
 	uint64_t size, last_offset;
-	uint32_t devid = intel_get_drm_devid(fd);
-	int pitch = min_tile_width(devid, tiling);
+	int pitch = min_tile_width(fd, tiling);
 	int i;
 
 	switch (huge) {
@@ -1268,7 +1267,7 @@ test_huge_bo(int fd, int huge, int tiling)
 		 * a quarter size one instead.
 		 */
 		if (tiling &&
-		    intel_gen(intel_get_drm_devid(fd)) < 4 &&
+		    intel_gen(fd) < 4 &&
 		    size >= gem_global_aperture_size(fd) / 2)
 			size /= 2;
 		break;
@@ -1348,7 +1347,6 @@ static unsigned int tile_row_size(int tiling, unsigned int stride)
 static void
 test_huge_copy(int fd, int huge, int tiling_a, int tiling_b, int ncpus)
 {
-	const uint32_t devid = intel_get_drm_devid(fd);
 	uint64_t huge_object_size, i;
 	unsigned mode = CHECK_RAM;
 
@@ -1379,16 +1377,16 @@ test_huge_copy(int fd, int huge, int tiling_a, int tiling_b, int ncpus)
 
 		bo[0] = gem_create(fd, huge_object_size);
 		if (tiling_a) {
-			igt_require(__gem_set_tiling(fd, bo[0], abs(tiling_a), min_tile_width(devid, tiling_a)) == 0);
-			valid_size = rounddown(valid_size, tile_row_size(tiling_a, min_tile_width(devid, tiling_a)));
+			igt_require(__gem_set_tiling(fd, bo[0], abs(tiling_a), min_tile_width(fd, tiling_a)) == 0);
+			valid_size = rounddown(valid_size, tile_row_size(tiling_a, min_tile_width(fd, tiling_a)));
 		}
 		a = __gem_mmap__gtt(fd, bo[0], huge_object_size, PROT_READ | PROT_WRITE);
 		igt_require(a);
 
 		bo[1] = gem_create(fd, huge_object_size);
 		if (tiling_b) {
-			igt_require(__gem_set_tiling(fd, bo[1], abs(tiling_b), max_tile_width(devid, tiling_b)) == 0);
-			valid_size = rounddown(valid_size, tile_row_size(tiling_b, max_tile_width(devid, tiling_b)));
+			igt_require(__gem_set_tiling(fd, bo[1], abs(tiling_b), max_tile_width(fd, tiling_b)) == 0);
+			valid_size = rounddown(valid_size, tile_row_size(tiling_b, max_tile_width(fd, tiling_b)));
 		}
 		b = __gem_mmap__gtt(fd, bo[1], huge_object_size, PROT_READ | PROT_WRITE);
 		igt_require(b);

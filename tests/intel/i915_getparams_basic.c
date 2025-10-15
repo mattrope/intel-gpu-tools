@@ -89,14 +89,14 @@ subslice_total(void)
 	int ret;
 
 	ret = getparam(I915_PARAM_SUBSLICE_TOTAL, (int*)&subslice_total);
-	igt_skip_on_f(ret == -EINVAL && intel_gen(devid), "Interface not supported by kernel\n");
+	igt_skip_on_f(ret == -EINVAL && intel_gen(drm_fd), "Interface not supported by kernel\n");
 
 	if (ret) {
 		/*
 		 * These devices are not required to implement the
 		 * interface. If they do not, -ENODEV must be returned.
 		*/
-		if ((intel_gen(devid) < 8) ||
+		if ((intel_gen(drm_fd) < 8) ||
 		    IS_BROADWELL(devid) ||
 		    igt_run_in_simulation()) {
 			igt_assert_eq(ret, -ENODEV);
@@ -133,7 +133,7 @@ eu_total(void)
 		 * These devices are not required to implement the
 		 * interface. If they do not, -ENODEV must be returned.
 		*/
-		if ((intel_gen(devid) < 8) ||
+		if ((intel_gen(drm_fd) < 8) ||
 		    IS_BROADWELL(devid) ||
 		    igt_run_in_simulation()) {
 			igt_assert_eq(ret, -ENODEV);

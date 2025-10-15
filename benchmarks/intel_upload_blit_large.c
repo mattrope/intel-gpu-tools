@@ -82,7 +82,7 @@ do_render(int i915, uint32_t dst_handle)
 	uint32_t data[OBJECT_WIDTH * OBJECT_HEIGHT];
 	uint64_t size = OBJECT_WIDTH * OBJECT_HEIGHT * 4, bb_size = 4096;
 	uint32_t src_handle, bb_handle, *bb;
-	uint32_t gen = intel_gen(intel_get_drm_devid(i915));
+	uint32_t gen = intel_gen(i915);
 	const bool has_64b_reloc = gen >= 8;
 	int i;
 

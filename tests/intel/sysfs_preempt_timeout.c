@@ -286,7 +286,7 @@ static void test_off(int i915, int engine)
 	 * GuC submission, but we are not really losing coverage as this test
 	 * isn't not a UMD use case.
 	 */
-	igt_require(intel_gen(intel_get_drm_devid(i915)) < 12);
+	igt_require(intel_gen(i915) < 12);
 
 	igt_assert(igt_sysfs_scanf(engine, "class", "%u", &class) == 1);
 	igt_assert(igt_sysfs_scanf(engine, "instance", "%u", &inst) == 1);

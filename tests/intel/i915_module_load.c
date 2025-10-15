@@ -76,7 +76,7 @@ IGT_TEST_DESCRIPTION("Tests the i915 module loading.");
 
 static void store_all(int i915)
 {
-	const unsigned int gen = intel_gen(intel_get_drm_devid(i915));
+	const unsigned int gen = intel_gen(i915);
 	uint32_t engines[I915_EXEC_RING_MASK + 1];
 	uint32_t batch[16];
 	uint64_t ahnd, offset, bb_offset;

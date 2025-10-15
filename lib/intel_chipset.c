@@ -191,6 +191,20 @@ intel_check_pch(void)
 }
 
 /**
+ * intel_gen:
+ * @fd: DRM device
+ *
+ * Computes the Intel GFX generation for the given DRM device fd.
+ *
+ * Returns:
+ * The major graphics version on successful lookup, -1u on failure.
+ */
+unsigned intel_gen(uint16_t devid)
+{
+	return intel_get_device_info(devid)->graphics_ver ?: -1u;
+}
+
+/**
  * intel_graphics_ver:
  * @fd: DRM device
  *

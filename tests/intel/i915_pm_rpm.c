@@ -736,7 +736,7 @@ static void debugfs_forcewake_user_subtest(void)
 {
 	int fd, rc;
 
-	igt_require(intel_gen(ms_data.devid) >= 6);
+	igt_require(intel_gen(drm_fd) >= 6);
 
 	disable_all_screens_and_wait(&ms_data);
 

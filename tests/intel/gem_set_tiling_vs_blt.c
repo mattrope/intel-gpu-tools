@@ -164,7 +164,7 @@ static void do_test(struct buf_ops *bops, uint32_t tiling, unsigned stride,
 
 	blt_stride = stride;
 	blt_bits = 0;
-	if (intel_gen(ibb->devid) >= 4 && tiling != I915_TILING_NONE) {
+	if (intel_gen(ibb->fd) >= 4 && tiling != I915_TILING_NONE) {
 		blt_stride /= 4;
 		blt_bits = XY_SRC_COPY_BLT_SRC_TILED;
 	}

@@ -237,7 +237,7 @@ init(int gem_fd, const intel_ctx_t *ctx,
 		err = errno;
 
 	exists = gem_context_has_engine(gem_fd, ctx->id, e->flags);
-	if (intel_gen(intel_get_drm_devid(gem_fd)) < 6 &&
+	if (intel_gen(gem_fd) < 6 &&
 	    sample == I915_SAMPLE_SEMA)
 		exists = false;
 
@@ -742,7 +742,7 @@ sema_wait(int gem_fd, const intel_ctx_t *ctx,
 	uint64_t ahnd = get_reloc_ahnd(gem_fd, ctx->id);
 	uint64_t obj_offset, bb_offset;
 
-	igt_require(intel_gen(intel_get_drm_devid(gem_fd)) >= 8);
+	igt_require(intel_gen(gem_fd) >= 8);
 
 	/**
 	 * Setup up a batchbuffer with a polling semaphore wait command which
@@ -977,7 +977,7 @@ sema_busy(int gem_fd, const intel_ctx_t *ctx,
 	int fd[2];
 	uint64_t ahnd = get_reloc_ahnd(gem_fd, ctx->id);
 
-	igt_require(intel_gen(intel_get_drm_devid(gem_fd)) >= 8);
+	igt_require(intel_gen(gem_fd) >= 8);
 
 	fd[0] = open_group(gem_fd, I915_PMU_ENGINE_SEMA(e->class, e->instance),
 			   -1);
@@ -1124,7 +1124,7 @@ event_wait(int gem_fd, const intel_ctx_t *ctx,
 	int fd;
 
 	devid = intel_get_drm_devid(gem_fd);
-	igt_require(intel_gen(devid) >= 7);
+	igt_require(intel_gen(gem_fd) >= 7);
 	igt_require(has_secure_batches(gem_fd));
 	igt_skip_on(IS_VALLEYVIEW(devid) || IS_CHERRYVIEW(devid));
 
